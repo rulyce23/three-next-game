@@ -1,0 +1,16 @@
+// SQLite for local dev. Swap provider/url for Postgres in prod if desired.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Score {
+  id        Int      @id @default(autoincrement())
+  name      String
+  value     Int
+  createdAt DateTime @default(now())
+}
